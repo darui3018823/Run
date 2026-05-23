@@ -204,7 +204,7 @@ public partial class RunDialog : Window
             var psi = new System.Diagnostics.ProcessStartInfo
             {
                 FileName        = psexec,
-                Arguments       = $"-s -i {command}",
+                Arguments       = $"-s -i {Environment.ExpandEnvironmentVariables(command)}",
                 UseShellExecute = true,
                 Verb            = "runas"
             };
@@ -255,8 +255,8 @@ public partial class RunDialog : Window
             var (exe, args) = SplitCommand(command);
             var psi = new System.Diagnostics.ProcessStartInfo
             {
-                FileName        = exe,
-                Arguments       = args,
+                FileName        = Environment.ExpandEnvironmentVariables(exe),
+                Arguments       = Environment.ExpandEnvironmentVariables(args),
                 UseShellExecute = true
             };
             if (elevate) psi.Verb = "runas";
