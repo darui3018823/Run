@@ -106,8 +106,8 @@ internal sealed class KeyboardHook : IDisposable
             if (_invoker is { IsHandleCreated: true, IsDisposed: false } inv)
                 inv.BeginInvoke(new Action(Reinstall));
         }
-        catch (InvalidOperationException) { /* hook thread is shutting down */ }
-        catch (ObjectDisposedException) { }
+        // Also covers ObjectDisposedException: the hook thread is shutting down.
+        catch (InvalidOperationException) { }
     }
 
     // Runs on the hook thread. No hook callback can run between the two calls,
