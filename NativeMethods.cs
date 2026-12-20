@@ -12,6 +12,7 @@ internal static class NativeMethods
     public const int VK_R           = 0x52;
     public const int VK_LWIN        = 0x5B;
     public const int VK_RWIN        = 0x5C;
+    public const int WM_SETTINGCHANGE = 0x001A;
 
     public const uint KEYEVENTF_KEYUP = 0x0002;
     public const uint LLKHF_INJECTED  = 0x10;
@@ -84,4 +85,12 @@ internal static class NativeMethods
     [DllImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
     public static extern bool SetForegroundWindow(IntPtr hWnd);
+
+    [DllImport("userenv.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static extern bool CreateEnvironmentBlock(out IntPtr lpEnvironment, IntPtr hToken, bool bInherit);
+
+    [DllImport("userenv.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static extern bool DestroyEnvironmentBlock(IntPtr lpEnvironment);
 }

@@ -1,5 +1,7 @@
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
+using System.Windows.Threading;
 
 namespace Run;
 
@@ -37,7 +39,15 @@ internal sealed class MessageSinkWindow : Window
     private IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
     {
         if ((uint)msg == _wmTaskbarCreated)
+        {
             _tray.ReRegister();
+        }
+        else if (msg == NativeMethods.WM_SETTINGCHANGE && wParam == IntPtr.Zero && lParam != IntPtr.Zero &&
+                 Marshal.PtrToStringUni(lParam) == "Environment")
+        {
+            // Return to the broadcaster first; it waits on every top-level window.
+            Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(EnvironmentRefresher.Refresh));
+        }
         return IntPtr.Zero;
     }
 }
